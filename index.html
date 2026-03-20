@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SC Drumax Transport SRL - Transport Materiale de Constructii</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1b1b1b 0%, #2d3436 50%, #636e72 100%);
+            color: #fff;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 30px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #00b894;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #00b894;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 30px 100px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #00b894;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 40px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: #00b894;
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #009874;
+            transform: translateY(-2px);
+        }
+
+        /* Servicii Transport */
+        .servicii {
+            padding: 80px 30px;
+            background: #f4f4f4;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #1b1b1b;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .servicii-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .serviciu-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid transparent;
+        }
+
+        .serviciu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-top-color: #00b894;
+        }
+
+        .serviciu-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .serviciu-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #1b1b1b;
+        }
+
+        .serviciu-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Oferte personalizate banner */
+        .oferta-banner {
+            background: linear-gradient(135deg, #00b894, #009874);
+            color: #fff;
+            padding: 60px 30px;
+            text-align: center;
+        }
+
+        .oferta-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .oferta-banner p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+
+        .oferta-btn {
+            display: inline-block;
+            background: #fff;
+            color: #00b894;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .oferta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Despre + Flota */
+        .despre {
+            padding: 80px 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .despre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .despre-text h2 {
+            font-size: 2rem;
+            color: #1b1b1b;
+            margin-bottom: 20px;
+        }
+
+        .despre-text p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .flota-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .flota-list li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: #f4f4f4;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .flota-list li span {
+            font-size: 1.5rem;
+        }
+
+        .despre-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, #1b1b1b, #2d3436);
+            color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #00b894;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 80px 30px;
+            background: #f4f4f4;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1b1b1b;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00b894;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #00b894;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #009874;
+            transform: translateY(-2px);
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+        }
+
+        .contact-info p {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1b1b1b;
+            color: #aaa;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer span {
+            color: #00b894;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 15px;
+                font-size: 0.9rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .despre-content {
+                grid-template-columns: 1fr;
+            }
+
+            .servicii-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">DRUMAX <span>Transport</span></div>
+            <ul>
+                <li><a href="#acasa">Acasa</a></li>
+                <li><a href="#servicii">Servicii</a></li>
+                <li><a href="#despre">Despre Noi</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero" id="acasa">
+            <h1>Transportam <span>Materialele</span>, Voi Construiti Viitorul</h1>
+            <p>SC Drumax Transport SRL - transport de materiale de constructii rapid, sigur si la preturi competitive. Acceptam oferte personalizate.</p>
+            <a href="#contact" class="hero-btn">Solicita Transport</a>
+        </div>
+    </header>
+
+    <!-- Servicii Transport -->
+    <section class="servicii" id="servicii">
+        <h2 class="section-title">Ce Transportam</h2>
+        <p class="section-subtitle">Materiale de constructii livrate direct pe santier</p>
+        <div class="servicii-grid">
+            <div class="serviciu-card">
+                <div class="serviciu-icon">&#127959;</div>
+                <h3>Beton</h3>
+                <p>Transport beton proaspat cu autobetoniere. Livrare la timp pentru turnari fara intarzieri.</p>
+            </div>
+            <div class="serviciu-card">
+                <div class="serviciu-icon">&#128739;</div>
+                <h3>Asfalt</h3>
+                <p>Transport mixturi asfaltice la cald cu basculante termoizolante direct pe santier.</p>
+            </div>
+            <div class="serviciu-card">
+                <div class="serviciu-icon">&#9881;</div>
+                <h3>Balastru</h3>
+                <p>Transport balastru, pietris, nisip si agregate in cantitati mari cu basculante.</p>
+            </div>
+            <div class="serviciu-card">
+                <div class="serviciu-icon">&#127794;</div>
+                <h3>Lemn</h3>
+                <p>Transport cherestea, lemn de constructie si materiale lemnoase cu platforme specializate.</p>
+            </div>
+            <div class="serviciu-card">
+                <div class="serviciu-icon">&#128230;</div>
+                <h3>Ciment</h3>
+                <p>Transport ciment in saci sau vrac cu cisterne si camioane acoperite.</p>
+            </div>
+            <div class="serviciu-card">
+                <div class="serviciu-icon">&#128736;</div>
+                <h3>Oferte Personalizate</h3>
+                <p>Ai nevoie de transport special? Contacteaza-ne pentru o oferta adaptata nevoilor tale.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Oferta personalizata banner -->
+    <section class="oferta-banner">
+        <h2>Acceptam Oferte Personalizate</h2>
+        <p>Fiecare proiect e unic. Spune-ne ce ai nevoie sa transporti, cantitatea si destinatia, iar noi iti oferim cea mai buna solutie de transport la un pret corect.</p>
+        <a href="#contact" class="oferta-btn">Cere Oferta Acum</a>
+    </section>
+
+    <!-- Despre -->
+    <section class="despre" id="despre">
+        <div class="despre-content">
+            <div class="despre-text">
+                <h2>Despre SC Drumax Transport SRL</h2>
+                <p>Suntem o firma specializata in transportul materialelor de constructii, cu experienta in livrari de volum mare pe santiere civile si industriale.</p>
+                <p>Flota noastra moderna si echipa de soferi profesionisti garanteaza livrarea la timp si in siguranta a oricarui tip de material.</p>
+                <h3 style="margin-top: 25px; margin-bottom: 15px; color: #1b1b1b;">Flota Noastra</h3>
+                <ul class="flota-list">
+                    <li><span>&#128666;</span> Basculante 8-30 tone</li>
+                    <li><span>&#127959;</span> Autobetoniere</li>
+                    <li><span>&#128667;</span> Cisterne transport vrac</li>
+                    <li><span>&#128656;</span> Platforme pentru lemn</li>
+                    <li><span>&#128666;</span> Camioane cu macara (HIAB)</li>
+                </ul>
+            </div>
+            <div class="despre-stats">
+                <div class="stat">
+                    <div class="stat-number">300+</div>
+                    <div class="stat-label">Clienti Deserviti</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Ani Experienta</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Vehicule in Flota</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Disponibilitate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contacteaza-ne</h2>
+        <p class="section-subtitle">Solicita o oferta de transport sau trimite-ne intrebarea ta</p>
+        <div class="contact-container">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="destinatar">Destinatar</label>
+                    <input type="email" id="destinatar" value="contact@drumaxtransport.ro" readonly style="background: #eee; color: #666;">
+                </div>
+                <div class="form-group">
+                    <label for="titlu">Titlu (Subiect)</label>
+                    <input type="text" id="titlu" placeholder="Ex: Solicitare transport balastru 20 tone" required>
+                </div>
+                <div class="form-group">
+                    <label for="continut">Continut Mesaj</label>
+                    <textarea id="continut" placeholder="Descrieti materialul, cantitatea, locatia de incarcare si destinatia..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Trimite Mesajul</button>
+            </form>
+            <div class="contact-info">
+                <p><strong>SC Drumax Transport SRL</strong></p>
+                <p>Email: contact@drumaxtransport.ro</p>
+                <p>Telefon: +40 XXX XXX XXX</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <span>SC Drumax Transport SRL</span>. Toate drepturile rezervate.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const destinatar = document.getElementById('destinatar').value;
+            const titlu = encodeURIComponent(document.getElementById('titlu').value);
+            const continut = encodeURIComponent(document.getElementById('continut').value);
+
+            const mailtoLink = 'mailto:' + destinatar + '?subject=' + titlu + '&body=' + continut;
+            window.location.href = mailtoLink;
+        });
+    </script>
+
+</body>
+</html>
